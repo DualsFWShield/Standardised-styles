@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Standardizer & Showcase</title>
+    <link rel="stylesheet" href="tool.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="tool-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">C</div>
+                <h1>CSS Standardizer</h1>
+            </div>
+
+            <div class="control-group">
+                <h3>View Mode</h3>
+                <label class="toggle-control">
+                    <input type="checkbox" id="compare-mode-toggle">
+                    <span class="toggle-track"></span>
+                    <span class="toggle-label">Compare (Split View)</span>
+                </label>
+            </div>
+
+            <div class="control-group">
+                <h3>Select Style (Frame A)</h3>
+                <div class="style-list" id="style-list-a">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="control-group hidden" id="group-b">
+                <h3>Select Style (Frame B) - Contrast</h3>
+                <div class="style-list" id="style-list-b">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="stats-area">
+                <div class="stat-item">
+                    <span class="stat-label">Variables Found</span>
+                    <span class="stat-value" id="var-count">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Selectors</span>
+                    <span class="stat-value" id="sel-count">0</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Preview Area -->
+        <main class="main-preview">
+            <div class="iframe-wrapper active" id="frame-a-wrapper">
+                <div class="frame-label">Preview A</div>
+                <iframe src="preview.html" id="preview-frame-a" class="preview-iframe"></iframe>
+            </div>
+            
+            <div class="iframe-wrapper hidden" id="frame-b-wrapper">
+                <div class="frame-label">Preview B</div>
+                <iframe src="preview.html" id="preview-frame-b" class="preview-iframe"></iframe>
+            </div>
+        </main>
+
+        <!-- Floating Action Button -->
+        <button id="download-btn" class="fab" title="Standardize & Download">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="fab-text">Standardize & Download</span>
+        </button>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

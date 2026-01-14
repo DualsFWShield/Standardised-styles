@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Preview</title>
+    <!-- The CSS will be injected dynamically by the parent frame via postMessage -->
+    <style>
+        /* Minimal layout for the preview itself to ensure visibility if CSS fails */
+        body { padding: 20px; }
+        .preview-section { margin-bottom: 40px; border-bottom: 1px solid rgba(0,0,0,0.1); padding-bottom: 20px; }
+        .preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    </style>
+    <script>
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'UPDATE_STYLES') {
+                const head = document.head;
+                
+                // Remove existing injected styles
+                const existing = head.querySelectorAll('link[data-injected="true"]');
+                existing.forEach(el => el.remove());
+                
+                // Inject new
+                event.data.styles.forEach(path => {
+                    const link = document.createElement('link');
+                    link.rel = 'stylesheet';
+                    link.href = path;
+                    link.dataset.injected = "true";
+                    head.appendChild(link);
+                });
+            }
+        });
+    </script>
+</head>
+<body class="app-container">
+
+    <!-- Header / Navbar -->
+    <header class="main-header app-header navbar">
+        <div class="logo">
+            <h1>BrandName</h1>
+        </div>
+        <nav class="nav-container">
+            <button class="nav-item active">Home</button>
+            <button class="nav-item">Features</button>
+            <button class="nav-item">Pricing</button>
+            <button class="nav-item">Contact</button>
+        </nav>
+        <div class="header-controls">
+            <button class="btn btn-sm">Login</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        
+        <!-- Typography -->
+        <section class="preview-section">
+            <h2>Typography</h2>
+            <h1>Heading Level 1</h1>
+            <h2>Heading Level 2</h2>
+            <h3>Heading Level 3</h3>
+            <p>This is a standard paragraph element. It contains <strong>bold text</strong>, <em>italic text</em>, and <a href="#">links</a>. Typography is the foundation of design.</p>
+            <blockquote>
+                "Design is not just what it looks like and feels like. Design is how it works."
+            </blockquote>
+        </section>
+
+        <!-- Buttons -->
+        <section class="preview-section">
+            <h2>Buttons</h2>
+            <div class="button-group" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-primary action-btn primary">Primary Action</button>
+                <button class="btn btn-secondary action-btn secondary">Secondary Action</button>
+                <button class="btn btn-danger">Danger / Cancel</button>
+                <button class="btn btn-success">Success / Save</button>
+                <button class="btn" disabled>Disabled</button>
+                <button class="pill-btn-action">Pill Button</button>
+            </div>
+        </section>
+
+        <!-- Forms -->
+        <section class="preview-section">
+            <h2>Form Elements</h2>
+            <div class="form-container" style="max-width: 500px;">
+                <div class="form-group input-group">
+                    <label>Text Input</label>
+                    <input type="text" placeholder="Enter clean text...">
+                </div>
+                <div class="form-group input-group">
+                    <label>Number Input</label>
+                    <input type="number" value="42">
+                </div>
+                <div class="form-group input-group">
+                    <label>Select Dropdown</label>
+                    <select>
+                        <option>Option One</option>
+                        <option>Option Two</option>
+                        <option>Option Three</option>
+                    </select>
+                </div>
+                <div class="form-group input-group">
+                    <label>Checkbox & Radio</label>
+                    <div style="display: flex; gap: 15px; align-items: center;">
+                        <label class="checkbox-label"><input type="checkbox" checked> Active</label>
+                        <label class="radio-option"><input type="radio" name="r1" checked> Option A</label>
+                        <label class="radio-option"><input type="radio" name="r1"> Option B</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Range Slider</label>
+                    <input type="range" min="0" max="100" value="75">
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards -->
+        <section class="preview-section">
+            <h2>Cards</h2>
+            <div class="preview-grid">
+                <!-- Standard Card -->
+                <div class="card test-card kpi-card">
+                    <div class="card-header">
+                        <h3>Standard Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This is a generic card component used for grouping related content.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-sm btn-primary">Action</button>
+                    </div>
+                </div>
+
+                <!-- Feature/Stats Card -->
+                <div class="card nerd-card">
+                    <div class="nerd-label">Total Users</div>
+                    <div class="nerd-value">1,337</div>
+                    <div class="mini-bar-bg">
+                        <div class="mini-bar-fill" style="width: 75%"></div>
+                    </div>
+                </div>
+
+                <!-- Image Card -->
+                <div class="card story-card" style="min-height: 200px;">
+                    <div class="story-header">Featured</div>
+                    <div class="story-main">
+                        <h3>Visual Content</h3>
+                        <p>Cards often contain media.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tables -->
+        <section class="preview-section">
+            <h2>Data Table</h2>
+            <div class="table-container scoresheet-container">
+                <table class="scoresheet">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>User</th>
+                            <th>Status</th>
+                            <th>Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#001</td>
+                            <td>Alice</td>
+                            <td><span class="badge badge-pro">Active</span></td>
+                            <td>$120.00</td>
+                        </tr>
+                        <tr>
+                            <td>#002</td>
+                            <td>Bob</td>
+                            <td><span class="badge">Pending</span></td>
+                            <td>$0.00</td>
+                        </tr>
+                        <tr>
+                            <td>#003</td>
+                            <td>Charlie</td>
+                            <td><span class="badge badge-test-required">Error</span></td>
+                            <td>$9,000.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Code/Terminal -->
+        <section class="preview-section">
+            <h2>Code / Terminal</h2>
+            <div class="console terminal-scroll">
+                <span style="color: #10b981;">user@system:~$</span> npm install standardization<br>
+                <span style="color: #64748b;">[INFO]</span> Fetching styles...<br>
+                <span style="color: #64748b;">[INFO]</span> Cleaning CSS...<br>
+                <span style="color: #10b981;">[SUCCESS]</span> Done!
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-content">
+            <span>© 2026 StyleSystem</span>
+            <div class="footer-info">
+                <span>v2.0.0</span>
+                <span>Ready</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
